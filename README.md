@@ -17,7 +17,7 @@ Skill bình bản PDF lên tờ in lớn cho AI agent, dùng engine Cat Imposer 
 ## Cài đặt
 
 ```bash
-git clone https://github.com/dungnq2312/cat-imposer.git
+git clone https://github.com/Cat-Studio-Teams/cat-imposer.git
 cp -r cat-imposer ~/.claude/skills/     # hoặc /opt/skills/
 ```
 
