@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Imposer · Tạo lệnh bình bản</title>
+  <style>
+    :root{color-scheme:dark;font:15px/1.5 system-ui,sans-serif;background:#111513;color:#ecf4ee}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:36px 22px 70px}h1{font-size:clamp(28px,4vw,42px);margin:3px 0}h2{font-size:19px;margin:0 0 16px}.tag{color:#a5eeb7;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.muted{color:#a6b7aa;margin:0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.card{border:1px solid #35443a;border-radius:12px;background:#19201b;padding:22px}.wide{grid-column:1/-1}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.half{grid-column:span 2}.full{grid-column:1/-1}label{display:block;color:#cedbd0;font-size:13px;font-weight:600}input,select,textarea{width:100%;padding:10px 11px;margin-top:5px;background:#101612;border:1px solid #425548;border-radius:7px;color:#f2f9f3;font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid #a5eeb7;outline-offset:1px}input[type=checkbox]{width:auto;margin:0 7px 0 0;accent-color:#a5eeb7}button{background:#a5eeb7;color:#112017;border:0;border-radius:7px;padding:10px 15px;font-weight:700;cursor:pointer}button.secondary{background:#26382b;color:#d9f4df;border:1px solid #49624f}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.gridwrap{overflow:auto}.cells{display:grid;gap:7px;min-width:max-content}.cells input{width:90px;text-align:center;margin:0}.cell-label{font-size:11px;color:#8da795;text-align:center}.preview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.preview h3{font-size:13px;color:#aec4b2;text-transform:uppercase}.mini{display:grid;gap:4px}.mini span{text-align:center;background:#24342a;border:1px solid #3b5141;padding:8px 3px;border-radius:5px;font-size:12px;overflow:hidden}.error{color:#ffb3a6;white-space:pre-line}.notice{color:#b7cabb;font-size:13px}.command{min-height:105px;resize:vertical;font-family:Consolas,monospace;font-size:13px}.checks{display:flex;flex-wrap:wrap;gap:18px;margin-top:17px}.checks label{display:flex;align-items:center}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.status{color:#a5eeb7;font-size:13px}@media(max-width:760px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{grid-template-columns:1fr}.half{grid-column:span 2}}
+  </style>
+</head>
+<body><main>
+  <div class="tag">Imposer · Công cụ hỗ trợ</div><h1>Tạo lệnh bình bản</h1>
+  <p class="muted">Nhập thông số, xem sơ đồ và sao chép lệnh vào PowerShell. Giao diện không chạy chương trình hoặc sửa PDF.</p>
+  <div class="layout">
+    <section class="card wide"><h2>01 · Nguồn và kết quả</h2><div class="fields">
+      <label class="half">Nguồn PDF<select id="sourceMode"><option value="multi">Một PDF nhiều trang</option><option value="single">Các PDF đơn lẻ: 1.pdf, 2.pdf…</option></select></label>
+      <label class="half">Thư mục kết quả (đường dẫn đầy đủ)<input id="output" placeholder="C:\DuAn\KetQua"></label>
+      <label class="full">Đường dẫn đầy đủ tới scripts\impose.py<input id="scriptPath" placeholder="C:\DuAn\.dsh\skills\cat-imposer\scripts\impose.py"></label>
+      <label class="full">Thư mục chứa PDF nguồn (đường dẫn đầy đủ)<input id="inputDir" placeholder="C:\DuAn\PDF-Nguon"></label>
+      <label class="full" id="sourceLabel">Đường dẫn PDF nhiều trang<input id="source" placeholder="C:\duong-dan\32page-test.pdf"></label>
+      <p class="notice full">Dùng đường dẫn đầy đủ; chọn thư mục nguồn và kết quả ngoài skill. Nếu chọn một PDF nhiều trang, nhập thêm đường dẫn đầy đủ đến file PDF đó.</p>
+    </div></section>
+    <section class="card wide"><h2>02 · Kích thước và lưới</h2><div class="fields">
+      <label>Rộng tờ (mm)<input id="sheetW" type="number" min="0.01" step="any" value="860"></label><label>Cao tờ (mm)<input id="sheetH" type="number" min="0.01" step="any" value="650"></label>
+      <label>Rộng trang (mm)<input id="pageW" type="number" min="0.01" step="any" value="210"></label><label>Cao trang (mm)<input id="pageH" type="number" min="0.01" step="any" value="297"></label>
+      <label>Số cột<input id="cols" type="number" min="1" max="20" step="1" value="4"></label><label>Số hàng<input id="rows" type="number" min="1" max="20" step="1" value="2"></label>
+      <label>Gap X (mm)<input id="gapX" type="number" min="0" step="any" value="4"></label><label>Gap Y (mm)<input id="gapY" type="number" min="0" step="any" value="10"></label>
+      <label>Bleed (mm)<input id="bleed" type="number" min="0" step="any" value="2"></label>
+      <label>Xoay toàn bộ tờ<select id="sheetRotation"><option value="0">Không xoay</option><option>90</option><option>-90</option><option>180</option><option>270</option><option>-270</option></select></label>
+      <div class="checks half"><label><input id="trim" type="checkbox" checked>Dấu cắt</label><label><input id="accept" type="checkbox">Chấp nhận cảnh báo lệch kích thước</label></div>
+    </div><p class="notice" id="gridInfo"></p></section>
+    <section class="card wide"><div class="bar"><div><h2>03 · Sơ đồ trang</h2><p class="muted">Số trang từ 1; ô trống ghi null. Ví dụ xoay: 1*, 1@90, 1@-90.</p></div><button class="secondary" type="button" id="resize">Tạo lại lưới</button></div>
+      <p class="notice">Thay đổi số cột hoặc hàng rồi bấm “Tạo lại lưới”; dữ liệu ô cũ được giữ tại vị trí tương ứng.</p><div class="gridwrap"><div id="frontGrid" class="cells"></div></div>
+      <div class="fields" style="margin-top:18px"><label class="half">Mặt sau<select id="backMode"><option value="auto">Tự sinh N+1 · đối xứng trái–phải</option><option value="manual">Nhập mặt sau thủ công</option><option value="front">Chỉ chạy mặt trước</option></select></label><label class="half">Hướng trang mặt sau<select id="backRotation"><option value="keep">Giữ góc của front</option><option value="rotate180">Cộng thêm 180°</option></select></label></div>
+      <div id="manualWrap" hidden><h3>Mặt back thủ công</h3><div class="gridwrap"><div id="backGrid" class="cells"></div></div></div>
+      <div class="preview"><div><h3>Front</h3><div id="frontPreview" class="mini"></div></div><div><h3>Back dự kiến</h3><div id="backPreview" class="mini"></div></div></div><p class="notice">Sơ đồ hiển thị trước khi áp dụng xoay toàn bộ tờ. Code Python sẽ kiểm tra PDF thực tế khi chạy.</p>
+    </section>
+    <section class="card wide"><div class="bar"><div><h2>04 · Lệnh PowerShell</h2><p class="muted">Dán lệnh vào PowerShell và chạy. Kiểm tra các đường dẫn trước khi chạy.</p></div><div class="actions"><button type="button" id="copy">Sao chép lệnh</button><span class="status" id="copyStatus"></span></div></div>
+      <p class="error" id="errors" role="alert"></p><textarea id="command" class="command" readonly aria-label="Lệnh PowerShell"></textarea><p class="notice">Đường dẫn có dấu cách được đặt trong dấu nháy PowerShell. Kiểm tra mã thoát, cảnh báo và từng mặt đầu ra; dry-run không kiểm tra kích thước PDF.</p><label><input id="dry" type="checkbox">Chỉ kiểm tra sơ bộ (--dry-run)</label>
+    </section>
+  </div>
+</main><script src="tao-lenh.js"></script></body></html>
